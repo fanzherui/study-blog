@@ -1,0 +1,7 @@
+*
+!Dockerfile
+!content/
+!content/**
+!quartz.config.yaml
+!nginx/
+!nginx/default.conf
