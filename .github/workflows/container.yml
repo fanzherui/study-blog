@@ -5,11 +5,12 @@ on:
   pull_request:
     branches: [main]
   push:
-    branches: [main, feature/ci-cd]
+    branches: [main]
   workflow_dispatch:
 
 permissions:
   contents: read
+  packages: write
 
 jobs:
   build:
@@ -22,8 +23,6 @@ jobs:
       - name: Build Docker Image
         run: docker build -t study-blog:ci .
 
-      - name: List Docker Images
-        run: docker images
       - name: Trivy Security Scan
         uses: aquasecurity/trivy-action@v0.36.0
         with:
@@ -33,3 +32,18 @@ jobs:
           format: table
           severity: HIGH,CRITICAL
           exit-code: '1'
+
+      - name: Login to GHCR
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        env:
+          GHCR_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          echo "$GHCR_TOKEN" | docker login ghcr.io -u "${{ github.actor }}" --password-stdin
+
+      - name: Push Docker Image
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        run: |
+          docker tag study-blog:ci ghcr.io/fanzherui/study-blog:latest
+          docker tag study-blog:ci ghcr.io/fanzherui/study-blog:${{ github.sha }}
+          docker push ghcr.io/fanzherui/study-blog:${{ github.sha }}
+          docker push ghcr.io/fanzherui/study-blog:latest
