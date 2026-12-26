@@ -19,6 +19,8 @@ RUN npx quartz build \
 
 FROM nginx:stable-alpine
 
+RUN apk upgrade --no-cache
+
 COPY --from=builder /app/public/ /usr/share/nginx/html/
 
 COPY nginx/default.conf /etc/nginx/conf.d/default.conf
