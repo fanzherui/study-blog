@@ -1,0 +1,121 @@
+
+AWSTemplateFormatVersion: '2010-09-09'
+Description: Study Blog Network Infrastructure
+
+Resources:
+  BlogVPC:
+    Type: AWS::EC2::VPC
+    Properties:
+      CidrBlock: 10.0.0.0/16
+      EnableDnsSupport: true
+      EnableDnsHostnames: true
+      Tags:
+        - Key: Name
+          Value: study-blog-vpc
+        - Key: Team
+          Value: DevOps
+        - Key: Owner
+          Value: fanzherui
+        - Key: Environment
+          Value: Dev
+
+  BlogPublicSubnet:
+    Type: AWS::EC2::Subnet
+    Properties:
+      VpcId: !Ref BlogVPC
+      CidrBlock: 10.0.1.0/24
+      AvailabilityZone: !Select [0, !GetAZs '']
+      MapPublicIpOnLaunch: true
+      Tags:
+        - Key: Name
+          Value: study-blog-public-subnet
+        - Key: Team
+          Value: DevOps
+        - Key: Owner
+          Value: fanzherui
+        - Key: Environment
+          Value: Dev
+
+  BlogIGW:
+    Type: AWS::EC2::InternetGateway
+    Properties:
+      Tags:
+        - Key: Name
+          Value: study-blog-igw
+        - Key: Team
+          Value: DevOps
+        - Key: Owner
+          Value: fanzherui
+        - Key: Environment
+          Value: Dev
+
+  BlogIGWAttachment:
+    Type: AWS::EC2::VPCGatewayAttachment
+    Properties:
+      VpcId: !Ref BlogVPC
+      InternetGatewayId: !Ref BlogIGW
+
+  BlogPublicRouteTable:
+    Type: AWS::EC2::RouteTable
+    Properties:
+      VpcId: !Ref BlogVPC
+      Tags:
+        - Key: Name
+          Value: study-blog-public-rt
+        - Key: Team
+          Value: DevOps
+        - Key: Owner
+          Value: fanzherui
+        - Key: Environment
+          Value: Dev
+
+  BlogPublicRoute:
+    Type: AWS::EC2::Route
+    DependsOn: BlogIGWAttachment
+    Properties:
+      RouteTableId: !Ref BlogPublicRouteTable
+      DestinationCidrBlock: 0.0.0.0/0
+      GatewayId: !Ref BlogIGW
+
+  BlogPublicRouteTableAssociation:
+    Type: AWS::EC2::SubnetRouteTableAssociation
+    Properties:
+      SubnetId: !Ref BlogPublicSubnet
+      RouteTableId: !Ref BlogPublicRouteTable
+
+  BlogSecurityGroup:
+    Type: AWS::EC2::SecurityGroup
+    Properties:
+      GroupName: study-blog-sg
+      GroupDescription: Allow HTTP traffic for study blog
+      VpcId: !Ref BlogVPC
+      SecurityGroupIngress:
+        - IpProtocol: tcp
+          FromPort: 80
+          ToPort: 80
+          CidrIp: 0.0.0.0/0
+      SecurityGroupEgress:
+        - IpProtocol: '-1'
+          CidrIp: 0.0.0.0/0
+      Tags:
+        - Key: Name
+          Value: study-blog-sg
+        - Key: Team
+          Value: DevOps
+        - Key: Owner
+          Value: fanzherui
+        - Key: Environment
+          Value: Dev
+
+Outputs:
+  VpcId:
+    Description: Study Blog VPC ID
+    Value: !Ref BlogVPC
+
+  PublicSubnetId:
+    Description: Study Blog Public Subnet ID
+    Value: !Ref BlogPublicSubnet
+
+  SecurityGroupId:
+    Description: Study Blog Security Group ID
+    Value: !Ref BlogSecurityGroup
