@@ -1,6 +1,6 @@
 services:
   web:
-    image: study-blog:v2
+    image: study-blog:v3
     container_name: study-blog
     ports:
       - "8080:80"
