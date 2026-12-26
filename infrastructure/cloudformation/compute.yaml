@@ -1,0 +1,104 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: Study Blog Compute Infrastructure
+
+Parameters:
+  NetworkStackName:
+    Type: String
+    Default: study-blog-network
+
+  InstanceType:
+    Type: String
+    Default: t3.micro
+
+  LatestAmiId:
+    Type: AWS::SSM::Parameter::Value<AWS::EC2::Image::Id>
+    Default: /aws/service/ami-amazon-linux-latest/al2023-ami-kernel-default-x86_64
+
+Resources:
+
+  BlogEC2Role:
+    Type: AWS::IAM::Role
+    Properties:
+      AssumeRolePolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Effect: Allow
+            Principal:
+              Service: ec2.amazonaws.com
+            Action: sts:AssumeRole
+      ManagedPolicyArns:
+        - !Sub arn:${AWS::Partition}:iam::aws:policy/AmazonSSMManagedInstanceCore
+
+  BlogInstanceProfile:
+    Type: AWS::IAM::InstanceProfile
+    Properties:
+      Roles:
+        - !Ref BlogEC2Role
+
+  BlogEC2:
+    Type: AWS::EC2::Instance
+    Properties:
+      InstanceType: !Ref InstanceType
+      ImageId: !Ref LatestAmiId
+
+      SubnetId:
+        Fn::ImportValue:
+          !Sub '${NetworkStackName}-PublicSubnetId'
+
+      SecurityGroupIds:
+        - Fn::ImportValue:
+            !Sub '${NetworkStackName}-SecurityGroupId'
+
+      IamInstanceProfile: !Ref BlogInstanceProfile
+
+      MetadataOptions:
+        HttpTokens: required
+
+      BlockDeviceMappings:
+        - DeviceName: /dev/xvda
+          Ebs:
+            VolumeSize: 10
+            VolumeType: gp3
+            Encrypted: true
+            DeleteOnTermination: true
+
+      UserData:
+        Fn::Base64: |
+          #!/bin/bash
+          set -euxo pipefail
+
+          dnf install -y docker
+
+          systemctl enable --now docker
+          systemctl enable --now amazon-ssm-agent
+
+          docker pull ghcr.io/fanzherui/study-blog:latest
+
+          docker run -d \
+            --name study-blog \
+            --restart unless-stopped \
+            -p 80:80 \
+            ghcr.io/fanzherui/study-blog:latest
+
+      Tags:
+        - Key: Name
+          Value: study-blog-ec2
+        - Key: Team
+          Value: DevOps
+        - Key: Owner
+          Value: fanzherui
+        - Key: Environment
+          Value: Dev
+
+Outputs:
+  InstanceId:
+    Description: Study Blog EC2 Instance ID
+    Value: !Ref BlogEC2
+
+  PublicIp:
+    Description: EC2 Public IP
+    Value: !GetAtt BlogEC2.PublicIp
+
+  WebsiteURL:
+    Description: Study Blog Website
+    Value: !Sub 'http://${BlogEC2.PublicIp}'
