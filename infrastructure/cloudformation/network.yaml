@@ -111,11 +111,17 @@ Outputs:
   VpcId:
     Description: Study Blog VPC ID
     Value: !Ref BlogVPC
+    Export:
+      Name: !Sub '${AWS::StackName}-VpcId'
 
   PublicSubnetId:
     Description: Study Blog Public Subnet ID
     Value: !Ref BlogPublicSubnet
+    Export:
+      Name: !Sub '${AWS::StackName}-PublicSubnetId'
 
   SecurityGroupId:
     Description: Study Blog Security Group ID
     Value: !Ref BlogSecurityGroup
+    Export:
+      Name: !Sub '${AWS::StackName}-SecurityGroupId'
