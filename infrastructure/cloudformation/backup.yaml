@@ -1,0 +1,51 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: Study Blog Backup Infrastructure
+
+Resources:
+
+  BlogBackupBucket:
+    Type: AWS::S3::Bucket
+    DeletionPolicy: Retain
+    UpdateReplacePolicy: Retain
+
+    Properties:
+      BucketName: !Sub study-blog-backup-${AWS::AccountId}-${AWS::Region}
+
+      VersioningConfiguration:
+        Status: Enabled
+
+      PublicAccessBlockConfiguration:
+        BlockPublicAcls: true
+        BlockPublicPolicy: true
+        IgnorePublicAcls: true
+        RestrictPublicBuckets: true
+
+      BucketEncryption:
+        ServerSideEncryptionConfiguration:
+          - ServerSideEncryptionByDefault:
+              SSEAlgorithm: AES256
+
+      LifecycleConfiguration:
+        Rules:
+          - Id: CleanupOldVersions
+            Status: Enabled
+            NoncurrentVersionExpiration:
+              NoncurrentDays: 30
+
+      Tags:
+        - Key: Name
+          Value: study-blog-backup
+        - Key: Team
+          Value: DevOps
+        - Key: Owner
+          Value: fanzherui
+
+Outputs:
+
+  BackupBucketName:
+    Description: Study Blog Backup Bucket Name
+    Value: !Ref BlogBackupBucket
+
+  BackupBucketArn:
+    Description: Study Blog Backup Bucket ARN
+    Value: !GetAtt BlogBackupBucket.Arn
