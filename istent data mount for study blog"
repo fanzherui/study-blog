@@ -1,0 +1,20 @@
+[1mdiff --git a/infrastructure/cloudformation/compute.yaml b/infrastructure/cloudformation/compute.yaml[m
+[1mindex e3d8c7c..11a69f0 100644[m
+[1m--- a/infrastructure/cloudformation/compute.yaml[m
+[1m+++ b/infrastructure/cloudformation/compute.yaml[m
+[36m@@ -72,12 +72,15 @@[m [mResources:[m
+           systemctl enable --now docker[m
+           systemctl enable --now amazon-ssm-agent[m
+ [m
+[32m+[m[32m          mkdir -p /opt/study-blog/data[m
+[32m+[m
+           docker pull ghcr.io/fanzherui/study-blog:latest[m
+ [m
+           docker run -d \[m
+             --name study-blog \[m
+             --restart unless-stopped \[m
+             -p 80:80 \[m
+[32m+[m[32m            -v /opt/study-blog/data:/usr/share/nginx/html/lab-data:ro \[m
+             ghcr.io/fanzherui/study-blog:latest[m
+ [m
+       Tags:[m

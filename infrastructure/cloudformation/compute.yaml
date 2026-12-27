@@ -72,12 +72,15 @@ Resources:
           systemctl enable --now docker
           systemctl enable --now amazon-ssm-agent
 
+          mkdir -p /opt/study-blog/data
+
           docker pull ghcr.io/fanzherui/study-blog:latest
 
           docker run -d \
             --name study-blog \
             --restart unless-stopped \
             -p 80:80 \
+            -v /opt/study-blog/data:/usr/share/nginx/html/lab-data:ro \
             ghcr.io/fanzherui/study-blog:latest
 
       Tags:
