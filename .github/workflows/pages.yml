@@ -34,6 +34,7 @@ jobs:
         with:
           quartz-version: "5.5.0"
           directory: content
+          base-url: fanzherui.github.io/study-blog
           upload-pages-artifact: ${{ github.ref == 'refs/heads/main' && github.event_name != 'pull_request' }}
       - name: 上傳 PR 預覽 HTML
         if: github.event_name == 'pull_request'
