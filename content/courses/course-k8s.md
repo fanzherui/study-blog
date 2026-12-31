@@ -34,3 +34,7 @@ tags:
 Secret 預設只是編碼，**不等於加密**，仍要設定存取權限。
 
 相關筆記：[[courses/course-vmware|VMware 虛擬化]]
+
+## 繼續閱讀
+
+- 上一篇：[[courses/course-vmware|VMware 虛擬化]]

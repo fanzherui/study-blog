@@ -1,0 +1,143 @@
+@use "./variables.scss" as *;
+
+:root {
+  --card: #ffffff;
+  --card-shadow: 0 1px 2px rgba(15, 23, 42, 0.06), 0 6px 18px rgba(15, 23, 42, 0.06);
+}
+:root[saved-theme="dark"] {
+  --card: #172238;
+  --card-shadow: none;
+}
+
+article {
+  line-height: 1.85;
+}
+
+// Article headings, tables and code
+article h2 {
+  margin-top: 2.6rem;
+  padding-left: 0.75rem;
+  border-left: 4px solid var(--secondary);
+}
+article .table-container > table {
+  width: 100%;
+  margin: 1rem 0;
+  padding: 0;
+  background: var(--card);
+  border-radius: 10px;
+  box-shadow: var(--card-shadow);
+  overflow: hidden;
+
+  th {
+    background: var(--highlight);
+    color: var(--dark);
+  }
+  th,
+  td {
+    padding: 0.65rem 1rem;
+  }
+  tr:last-child td {
+    border-bottom: none;
+  }
+}
+
+// Home page
+body[data-slug="index"] {
+  .page-header {
+    display: none;
+  }
+
+  .hero {
+    margin: 6rem 0 2.5rem; // lines up with the sidebar title
+    padding: 2.75rem 2.25rem;
+    border-radius: 18px;
+    background: linear-gradient(125deg, #172554 0%, #1d4ed8 60%, #0e7490 100%);
+
+    h1 {
+      margin: 0.25rem 0 0.75rem;
+      font-size: 2.3rem;
+      line-height: 1.3;
+    }
+    h1,
+    p {
+      color: #ffffff;
+    }
+    p {
+      margin: 0;
+      max-width: 36rem;
+    }
+    .hero-label {
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      color: #bfdbfe;
+    }
+  }
+
+  article > .markdown-preview-view > .el-p:last-child {
+    margin-top: 2.5rem;
+    font-size: 0.9rem;
+  }
+
+  article ul {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 14rem), 1fr));
+    gap: 1rem;
+    margin: 1rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  article ul > li {
+    position: relative;
+    margin: 0;
+    padding: 1.1rem 1.2rem;
+    border: 1px solid var(--lightgray);
+    border-radius: 12px;
+    background: var(--card);
+    box-shadow: var(--card-shadow);
+    font-size: 0.92rem;
+    line-height: 1.7;
+    color: var(--gray);
+    transition: border-color 0.15s ease, transform 0.15s ease;
+
+    &:hover,
+    &:focus-within {
+      border-color: var(--secondary);
+      transform: translateY(-2px);
+    }
+    &::before,
+    &::marker {
+      content: none;
+    }
+    a.internal {
+      padding: 0;
+      background: none;
+      font-size: 1.08rem;
+      font-weight: 700;
+    }
+    // the whole card is clickable
+    a.internal::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body[data-slug="index"] article ul > li {
+    transition: none;
+    transform: none !important;
+  }
+}
+
+@media all and ($mobile) {
+  body[data-slug="index"] .hero {
+    margin-top: 0;
+    padding: 1.9rem 1.4rem;
+
+    h1 {
+      font-size: 1.8rem;
+    }
+  }
+}

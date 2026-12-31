@@ -37,4 +37,7 @@ tags:
 - 權限數字中，讀取是 4、寫入是 2、執行是 1。`640` 代表擁有者可讀寫、群組可讀、其他人不能存取。
 - 服務出問題時，先看**服務狀態、日誌、連接埠、磁碟空間**。
 
-下一篇：[[courses/course-shell|Shell Script]]
+## 繼續閱讀
+
+- 上一篇：[[courses/course-packet|封包分析]]
+- 下一篇：[[courses/course-shell|Shell Script]]

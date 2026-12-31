@@ -2,3 +2,42 @@ extends: default
 configuration:
   pageTitle: 網工班學習歷程
   locale: zh-TW
+  theme:
+    typography:
+      header: Noto Sans TC
+      body: Noto Sans TC
+    colors:
+      lightMode:
+        light: "#f8fafc"
+        lightgray: "#e2e8f0"
+        gray: "#64748b"
+        darkgray: "#334155"
+        dark: "#0f172a"
+        secondary: "#1d4ed8"
+        tertiary: "#0e7490"
+        highlight: rgba(37, 99, 235, 0.08)
+      darkMode:
+        light: "#0f172a"
+        lightgray: "#283548"
+        gray: "#94a3b8"
+        darkgray: "#cbd5e1"
+        dark: "#f1f5f9"
+        secondary: "#7db4ff"
+        tertiary: "#5eead4"
+        highlight: rgba(125, 180, 255, 0.12)
+plugins:
+  - source: "@quartz-community/explorer"
+    options:
+      folderDefaultState: open
+  - source: "@quartz-community/graph"
+    layout:
+      condition: not-index
+  - source: "@quartz-community/note-properties"
+    enabled: false
+  - source: "@quartz-community/tag-list"
+    enabled: true
+  - source: "@quartz-community/footer"
+    options:
+      links:
+        GitHub: https://github.com/fanzherui/study-blog
+        Discord Community: null

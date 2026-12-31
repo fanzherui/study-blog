@@ -32,3 +32,8 @@ tags:
 - FTP 和 HTTP 都不加密，封包裡可能直接看到帳號或內容，所以應改用 SFTP、HTTPS。
 
 相關筆記：[[courses/course-network|網路基礎]]、[[courses/course-security|資訊安全]]
+
+## 繼續閱讀
+
+- 上一篇：[[courses/course-network|網路基礎]]
+- 下一篇：[[courses/course-linux|Linux 系統管理]]
