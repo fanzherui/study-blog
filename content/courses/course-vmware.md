@@ -34,5 +34,6 @@ tags:
 
 ## 繼續閱讀
 
+- 實作專案：[[projects/project-vmware-ha|VMware 安裝與高可用性]]
 - 上一篇：[[courses/course-cisco|Cisco 企業網路]]
 - 下一篇：[[courses/course-k8s|Docker 與 Kubernetes]]

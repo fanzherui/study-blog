@@ -8,8 +8,13 @@ enableToc: false
 <div class="hero">
 <p class="hero-label">NETWORK · LINUX · SECURITY · CLOUD</p>
 <h1>網工班學習歷程</h1>
-<p>從網路基礎到容器管理，用簡短的筆記整理我在課程中讀過的內容。每篇約 2 分鐘就能看完。</p>
+<p>從網路、Linux 到雲端與虛擬化，這裡整理我做過的專案，以及課程中讀過的重點。</p>
 </div>
+
+## 專案
+
+- [[projects/project-aws-game-server|AWS 遊戲伺服器]]<br>小組專題，負責網路安全：安全群組、NACL、流量紀錄
+- [[projects/project-vmware-ha|VMware 安裝與高可用性]]<br>架設兩台 ESXi 與 vCenter，實測主機斷電後自動恢復
 
 ## 網路
 
