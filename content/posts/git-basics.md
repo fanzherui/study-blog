@@ -1,10 +1,12 @@
 ---
-title: Git 使用指令概念
+title: Git 與 GitHub 入門
 date: 2026-12-14
 tags:
   - Git
   - 版本控制
   - GitHub
+aliases:
+  - posts/git-branches
 ---
 
 第一次把本機檔案放到 GitHub，我把流程分成三步理解：`git add` 選出這次要記錄的變更，`git commit` 在本機建立一筆版本，`git push` 把本機分支的提交推到 GitHub。
@@ -63,6 +65,20 @@ git push -u origin main
 
 開啟 GitHub 儲存庫，確認目前檢視的分支是 `main`，檢查 `README.md` 和提交訊息是否出現。如果你推送的是部落格，還要到 **Actions** 檢查 Quartz 建置與部署，再開啟 **Settings → Pages** 顯示的網址確認文章。
 
+## 8. 用分支修改文章
+
+文章上線後，先在另一條分支修改，確認沒問題再合併回 `main`：
+
+```text
+git switch main
+git switch -c article/revise-intro
+git add -- README.md
+git commit -m "調整文章開頭"
+git push -u origin article/revise-intro
+```
+
+接著到 GitHub 開一個目標為 `main` 的 Pull Request。預覽和審查完成後再合併，GitHub Actions 就會更新網站。
+
 ## 相關筆記
 
 - [[learning-map|學習索引]]收錄網工班的主題與實作筆記。
@@ -71,5 +87,6 @@ git push -u origin main
 
 - [Git 官方教學 · 初始化、暫存與提交](https://git-scm.com/docs/gittutorial)
 - [Pro Git · 記錄變更與檢視暫存差異](https://git-scm.com/book/en/v2/Git-Basics-Recording-Changes-to-the-Repository)
+- [Git 官方文件 · 建立與切換分支](https://git-scm.com/docs/git-switch)
 - [GitHub 官方文件 · 設定遠端儲存庫](https://docs.github.com/en/get-started/git-basics/managing-remote-repositories)
 - [GitHub 官方文件 · GitHub 身分驗證](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/about-authentication-to-github)

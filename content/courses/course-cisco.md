@@ -39,3 +39,8 @@ tags:
 - `show ip nat translations`：看 NAT 轉換紀錄
 
 相關筆記：[[courses/course-network|網路基礎]]
+
+## 繼續閱讀
+
+- 上一篇：[[courses/course-security|資訊安全]]
+- 下一篇：[[courses/course-vmware|VMware 虛擬化]]

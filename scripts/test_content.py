@@ -37,5 +37,16 @@ class Rules(unittest.TestCase):
         self.assertEqual("",self.sample(body="[[note|筆記]] ![[pic.png]] ![](pic.png) "
             "[網站](https://example.org) \x60[[example]]\x60\n~~~\n[[example]]\n~~~"))
 
+    def test_duplicate_names(self):
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            text = "---\ntitle: T\ndate: 2026-12-14\ntags: [Git]\n---\n"
+            for f in ["index.md", "a/index.md", "a/note.md"]:
+                (root/f).parent.mkdir(exist_ok=True)
+                (root/f).write_text(text, encoding="utf8")
+            self.assertEqual([], check(root)[1])
+            (root/"note.md").write_text(text, encoding="utf8")
+            self.assertIn("檔名重複", "\n".join(check(root)[1]))
+
 if __name__ == "__main__":
     unittest.main()

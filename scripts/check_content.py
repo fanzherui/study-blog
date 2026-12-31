@@ -26,6 +26,8 @@ def check(root):
     names = {}
     for f in pages:
         name = PurePosixPath(f).stem.casefold()
+        if name == "index":  # each folder may have its own landing page
+            name = f.casefold()
         if name in names:
             errors.append(f"{f} 和 {names[name]} 文章檔名重複")
         names[name] = f

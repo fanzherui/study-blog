@@ -31,3 +31,8 @@ tags:
 > 掃描與攻擊測試只能在自己的練習環境，或取得明確授權的系統上進行。
 
 相關筆記：[[courses/course-packet|封包分析]]、[[courses/course-cisco|Cisco 企業網路]]
+
+## 繼續閱讀
+
+- 上一篇：[[courses/course-server|Linux 伺服器建置]]
+- 下一篇：[[courses/course-cisco|Cisco 企業網路]]

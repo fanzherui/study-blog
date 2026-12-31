@@ -32,4 +32,7 @@ tags:
 
 **HA 和 FT 的差別**：HA 需要重新開機，會有短暫中斷；FT 的目標是不中斷，但使用更多資源。
 
-下一篇：[[courses/course-k8s|Docker 與 Kubernetes]]
+## 繼續閱讀
+
+- 上一篇：[[courses/course-cisco|Cisco 企業網路]]
+- 下一篇：[[courses/course-k8s|Docker 與 Kubernetes]]

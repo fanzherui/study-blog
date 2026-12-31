@@ -29,3 +29,8 @@ tags:
 - 監控要放在被監控主機之外，否則主機故障時，監控也會一起停止。
 
 相關筆記：[[courses/course-linux|Linux 系統管理]]、[[courses/course-security|資訊安全]]
+
+## 繼續閱讀
+
+- 上一篇：[[courses/course-shell|Shell Script]]
+- 下一篇：[[courses/course-security|資訊安全]]

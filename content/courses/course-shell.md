@@ -40,3 +40,8 @@ fi
 - `bash -x script.sh` 會顯示每一步實際執行的指令，方便除錯。
 
 相關筆記：[[courses/course-linux|Linux 系統管理]]
+
+## 繼續閱讀
+
+- 上一篇：[[courses/course-linux|Linux 系統管理]]
+- 下一篇：[[courses/course-server|Linux 伺服器建置]]
