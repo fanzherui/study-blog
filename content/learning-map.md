@@ -12,6 +12,7 @@ tags:
 ## 網路基礎
 
 - [[posts/subnet-mask|子網路遮罩]]說明如何辨識 IPv4 位址的網路部分。
+- [[posts/vpc-basics|AWS VPC 入門]]用互動地圖說明封包如何通過路由、安全群組和 NACL。
 
 ## Git 與版本控制
 
