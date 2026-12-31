@@ -29,6 +29,12 @@ plugins:
   - source: "@quartz-community/explorer"
     options:
       folderDefaultState: open
+      # folders use the date in their index.md, so projects and courses come before posts
+      sort:
+        - folder
+        - by: date
+          direction: desc
+        - title
   - source: "@quartz-community/graph"
     layout:
       condition: not-index

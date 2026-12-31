@@ -87,6 +87,10 @@ body[data-slug="index"] {
     padding: 0;
     list-style: none;
   }
+  // the two project cards share the full row
+  .el-h2:has(#專案) + .el-ul > ul {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+  }
   article ul > li {
     position: relative;
     margin: 0;
@@ -110,10 +114,14 @@ body[data-slug="index"] {
       content: none;
     }
     a.internal {
+      display: block;
       padding: 0;
       background: none;
       font-size: 1.08rem;
       font-weight: 700;
+    }
+    a.internal + br {
+      display: none;
     }
     // the whole card is clickable
     a.internal::after {

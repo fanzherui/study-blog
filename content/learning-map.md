@@ -5,7 +5,12 @@ tags:
   - 網路工程
 ---
 
-課程筆記分成四個方向，每個方向可以依序閱讀。
+先看專案，再依興趣閱讀四個方向的課程筆記。
+
+## 專案
+
+- [[projects/project-aws-game-server|AWS 遊戲伺服器]]：在 AWS 上控制連線、記錄流量
+- [[projects/project-vmware-ha|VMware 安裝與高可用性]]：建立叢集並實測主機故障
 
 ## 網路
 
