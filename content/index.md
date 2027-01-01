@@ -37,5 +37,6 @@ enableToc: false
 ## 實作與文章
 
 - [[posts/git-basics|Git 與 GitHub 入門]]<br>提交、推送、分支、Pull Request
+- [[posts/github-actions-cicd|用 GitHub Actions 做 CI/CD]]<br>自動檢查、自動上線、workflow 寫法
 
 筆記以自己的話整理，不包含課程講義原文。
