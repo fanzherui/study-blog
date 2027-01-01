@@ -36,3 +36,4 @@ tags:
 ## 實作與文章
 
 - [[posts/git-basics|Git 與 GitHub 入門]]：提交、推送，並用分支和 Pull Request 更新文章
+- [[posts/github-actions-cicd|用 GitHub Actions 做 CI/CD]]：自動檢查文章並上線
